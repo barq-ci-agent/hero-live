@@ -77,8 +77,8 @@ html,body{height:100%;overflow:hidden;background:#04060b;font-family:"Cairo",sys
 /* طبقات التفاعل على الشخصية */
 .ov{position:absolute;pointer-events:none;opacity:0;transition:opacity .18s;will-change:opacity,transform}
 .ov.on{opacity:1}
-#ovSlap{left:26%;top:34%;font-size:13cqw;transform:rotate(-18deg) scale(.6);
-  filter:sepia(1) saturate(9) hue-rotate(-38deg) brightness(1.05) drop-shadow(0 0 .6cqw rgba(255,0,40,.7))}
+#ovSlap{transform:rotate(-14deg) scale(.6)}
+#ovSlap svg{width:100%;height:auto;display:block;opacity:.85;filter:drop-shadow(0 0 .5cqw rgba(255,0,40,.55))}
 #ovSlap.on{transform:rotate(-14deg) scale(1);animation:stampIn .25s ease-out}
 @keyframes stampIn{0%{transform:rotate(-30deg) scale(1.9);opacity:0}60%{transform:rotate(-12deg) scale(.94);opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:1}}
 #ovCake{left:8%;top:16%;width:84%;height:52%;
@@ -95,8 +95,7 @@ html,body{height:100%;overflow:hidden;background:#04060b;font-family:"Cairo",sys
 #ovStars{left:0;top:-2%;width:100%;text-align:center;font-size:5cqw;letter-spacing:2cqw}
 #ovStars.on{animation:spinStars 1.2s linear infinite}
 @keyframes spinStars{to{transform:rotate(360deg)}}
-#ovSlash{left:6%;top:18%;width:88%;height:56%;font-size:11cqw;display:grid;place-items:center;color:#ff2d55;
-  text-shadow:0 0 .8cqw rgba(255,45,85,.9)}
+#ovSlash svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 .5cqw rgba(255,45,85,.6))}
 #ovHearts{left:0;top:0;width:100%;height:100%;font-size:4.4cqw}
 #ovHearts span{position:absolute;animation:floatUp 1.6s ease-out forwards}
 @keyframes floatUp{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:1}100%{transform:translateY(-14cqw) scale(1.1);opacity:0}}
@@ -441,12 +440,12 @@ body.demo #start{display:none}
 </div>
 <style>
   /* ضبط أماكن طبقات التفاعل على وش الشخصية */
-  #ovSlap{left:20%;top:38%;font-size:10cqw}
-  #ovCake{left:14%;top:24%;width:72%;height:36%}
-  #ovWet{left:22%;top:30%;width:56%;height:30%}
+  #ovSlap{left:11%;top:37%;width:38%}
+  #ovCake{left:22%;top:29%;width:56%;height:29%}
+  #ovWet{left:20%;top:28%;width:60%;height:34%}
   #ovTears{top:0;left:0;width:100%;height:100%}
   #ovStars{top:-2%}
-  #ovSlash{left:12%;top:30%;width:76%;height:34%;font-size:9cqw}
+  #ovSlash{left:14%;top:33%;width:72%;height:28%}
   #ovHearts{top:8%}
   #proj{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
   .proj{position:absolute;font-size:9cqw;line-height:1;will-change:transform,opacity;
