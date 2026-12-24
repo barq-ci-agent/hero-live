@@ -704,7 +704,7 @@ function hit(atk, user, giftName, coins){
   switch(atk){
     case 'slap': {
       projectile('🖐️', {x:W*1.1, y:fc.y-40}, {x:fc.x, y:fc.y-20}, ()=>{
-        showOv('ovSlap', 900); cls(hero, 'hitL', 460);
+        showOv('ovSlap', 1400); cls(hero, 'hitL', 460);
         SFX.slap(); burst(fc.x, fc.y-20, '#ff3b5c', 26, 9);
         $('#shake').classList.remove('on'); void $('#shake').offsetWidth; $('#shake').classList.add('on');
         $('#hitText').textContent = 'كف!'; cls($('#hitText'),'show',900);
@@ -712,7 +712,7 @@ function hit(atk, user, giftName, coins){
       break; }
     case 'water': {
       projectile('🪣', {x:W*0.5, y:-60}, {x:fc.x, y:fc.y-90}, ()=>{
-        showOv('ovWet', 2600); showOv('ovTears', 2000);
+        showOv('ovWet', 3600); showOv('ovTears', 2600);
         SFX.water(); cls(hero,'shiver',520);
         for(let i=0;i<40;i++) setTimeout(()=>burst(fc.x+rnd(-60,60), fc.y-70, '#6fd3ff', 3, 5, 4), i*18);
         $('#hitText').textContent = 'مية!'; cls($('#hitText'),'show',900);
@@ -720,7 +720,7 @@ function hit(atk, user, giftName, coins){
       break; }
     case 'hammer': {
       projectile('🔨', {x:W*0.5, y:-80}, {x:fc.x, y:fc.y-70}, ()=>{
-        cls(hero,'squash',420); showOv('ovStars', 1500);
+        cls(hero,'squash',420); showOv('ovStars', 2200);
         SFX.hammer(); burst(fc.x, fc.y-60, '#ffcf4a', 22, 10);
         $('#shake').classList.remove('on'); void $('#shake').offsetWidth; $('#shake').classList.add('on');
         $('#hitText').textContent = 'شاكوش!'; cls($('#hitText'),'show',900);
@@ -728,7 +728,7 @@ function hit(atk, user, giftName, coins){
       break; }
     case 'cake': {
       projectile('🎂', {x:W*0.15, y:H*1.05}, {x:fc.x, y:fc.y-30}, ()=>{
-        showOv('ovCake', 2400); SFX.cake();
+        showOv('ovCake', 3800); SFX.cake();
         for(let i=0;i<26;i++) burst(fc.x+rnd(-50,50), fc.y-40, i%2?'#fff3d6':'#ffd0a8', 2, 7, 6);
         $('#hitText').textContent = 'تورته!'; cls($('#hitText'),'show',900);
       }, {ms:420, scaleEnd:1.3});
@@ -858,7 +858,7 @@ function endRound(){
     $('#shake').classList.remove('on'); void $('#shake').offsetWidth; $('#shake').classList.add('on');
     const fc = faceCenter(), W = fx.getBoundingClientRect().width;
     for(let i=0;i<70;i++) setTimeout(()=>burst(fc.x+rnd(-W*0.3,W*0.3), fc.y+rnd(-60,60), pick(['#ff3b5c','#ffcf4a','#fff']), 3, 12, 8), i*12);
-    showOv('ovSlap', 1200); showOv('ovStars', 1500);
+    showOv('ovSlap', 1200); showOv('ovStars', 2200);
   } else {
     banner('مفيش ضرب في الجولة دي', 'جولة جديدة', 2200);
   }
