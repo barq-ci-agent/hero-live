@@ -96,10 +96,51 @@ connection.on('gift', data => {
   broadcast(ev);
 });
 
-connection.on('chat', data => {
+/* ---------- الكلام والردود ---------- */
+const PERSONA = `انت "هيرو" — شخصية قط/ذيب رمادي في لعبة لايف على تيك توك.
+بتتكلم بالعامية المصرية بس، ردودك قصيرة (سطر أو سطرين)، دمك خفيف وبتتريق على نفسك
+لما الجمهور يضربك بالهدايا. متستخدمش فصحى ومتكتبش إيموجي كتير. لو حد سألك سؤال جاوب.
+لو الكلام مش سؤال، رد بتعليق قصير يخلي الناس تضربك هدايا.`;
+
+const CANNED = [
+  'يا جماعة أنا قط مسكين، ارحموا الفرو بتاعي شوية',
+  'اللي هيضربني بشاكوش هدعي عليه بالليل',
+  'أنا هنا مستحمل الضرب بس مش مستحمل السخرية',
+  'فولو يلا عشان تظهر وتضربني بنفسك',
+  'الكف اللي جه ده لسه محسوب في وشي، شكرا ليك',
+  'أنا مش خايف… أنا بس بجرب الأرض',
+  'بص يا سيدي، أنا هيرو بس النهاردة مش يومي'
+];
+
+async function replyFor(text, nickname){
+  const key = process.env.GEMINI_API_KEY;
+  if(key){
+    try{
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+key, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ systemInstruction:{parts:[{text:PERSONA}]},
+          contents:[{role:'user', parts:[{text:`${nickname}: ${text}`}]}],
+          generationConfig:{ maxOutputTokens: 120, temperature: 1.0 } })
+      });
+      const j = await r.json();
+      const out = j?.candidates?.[0]?.content?.parts?.map(p=>p.text).join(' ').trim();
+      if(out) return out;
+    }catch(e){ console.error('[!] الرد الذكي فشل:', e.message); }
+  }
+  return CANNED[Math.floor(Math.random()*CANNED.length)];
+}
+
+const isQuestion = t => /[?؟]|^(مين|ايه|إيه|فين|ليه|ازاي|إزاي|امتى|انت مين)/.test((t||'').trim());
+
+connection.on('chat', async data => {
   const ev = { type:'comment', user:data.uniqueId, nickname:data.nickname, text:data.comment };
   console.log(`💬 ${ev.nickname}: ${ev.text}`);
   broadcast(ev);
+  if(isQuestion(ev.text) || Math.random() < 0.12){
+    const answer = await replyFor(ev.text, ev.nickname || ev.user);
+    console.log(`🗣️ هيرو: ${answer}`);
+    broadcast({ type:'say', text: answer });
+  }
 });
 
 connection.on('follow', data => {
