@@ -57,7 +57,7 @@ html,body{height:100%;overflow:hidden;background:#04060b;font-family:"Cairo",sys
 @keyframes pulse{50%{opacity:.45}}
 
 /* ===================== STAGE ===================== */
-#stage{position:relative;flex:1 1 auto;min-height:0;display:grid;place-items:center;z-index:2}
+#stage{position:relative;flex:1 1 auto;min-height:0;display:grid;place-items:center;z-index:2;overflow:hidden}
 #glow{position:absolute;width:74cqw;height:74cqw;border-radius:50%;
   background:radial-gradient(circle,rgba(225,29,46,.26) 0%,rgba(225,29,46,.07) 46%,transparent 72%);
   filter:blur(1cqw);animation:breathe 4s ease-in-out infinite}
@@ -277,9 +277,9 @@ body.demo #start{display:none}
           <rect x="157" y="404" width="10" height="18" rx="5" fill="#c9ced6"/>
           <rect x="233" y="404" width="10" height="18" rx="5" fill="#c9ced6"/>
           <path d="M60 466 L340 466" stroke="#e11d2e" stroke-width="7" opacity=".55"/>
-          <g id="logo" transform="translate(200 424)">
-            <path d="M-34 -13 L-34 11 L-21 11 L-21 -2 L-10 11 L10 11 L21 -2 L21 11 L34 11 L34 -13 L21 -13 L13 0 L4 -13 L-4 -13 L-13 0 L-21 -13 Z" fill="#e11d2e"/>
-            <text x="0" y="30" text-anchor="middle" font-family="Cairo,Arial" font-size="15" font-weight="900" fill="#eef2f7" letter-spacing="1.4">MHERO</text>
+          <g id="logo" transform="translate(200 420)">
+            <text x="0" y="14" text-anchor="middle" font-family="Cairo,Arial" font-size="52" font-weight="900" fill="#e11d2e">M</text>
+            <text x="0" y="38" text-anchor="middle" font-family="Cairo,Arial" font-size="15" font-weight="900" fill="#eef2f7" letter-spacing="1.4">MHERO</text>
           </g>
           <path d="M90 470 C 94 438 112 420 136 420 C 148 420 156 430 156 442 C 156 458 146 470 134 470 Z" fill="#7d8691" stroke="#3b4148" stroke-width="2"/>
           <path d="M310 470 C 306 438 288 420 264 420 C 252 420 244 430 244 442 C 244 458 254 470 266 470 Z" fill="#7d8691" stroke="#3b4148" stroke-width="2"/>
