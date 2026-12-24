@@ -209,7 +209,7 @@ html,body{height:100%;overflow:hidden;background:#04060b;font-family:"Cairo",sys
 #wsState.on i{background:#39d98a;box-shadow:0 0 1.2cqw #39d98a}
 
 /* وضع البث: شاشة نظيفة */
-body.stream #cfgBtn,body.stream #start{display:none!important}
+body.stream #cfgBtn,body.stream #start,body.stream #sndBtn{display:none!important}
 body.demo #start{display:none}
 #shake{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at 50% 50%,rgba(255,40,80,.35),transparent 65%);opacity:0}
 #shake.on{animation:shakeFlash .35s ease-out}
@@ -238,8 +238,11 @@ body.demo #start{display:none}
 #room .plant{position:absolute;left:2%;bottom:8%;width:26%;height:44%;opacity:.5;filter:blur(.1cqw)}
 #room .floor{position:absolute;left:-10%;right:-10%;bottom:-6%;height:26%;border-radius:50%;
   background:radial-gradient(closest-side,rgba(255,60,130,.4),transparent 72%);filter:blur(1cqw)}
-#chair{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);width:104cqw;z-index:1;pointer-events:none}
-#heroWrap{max-width:94%;height:auto;width:94%;align-self:end;margin-bottom:-1cqw;z-index:2}
+#chair{position:absolute;left:50%;bottom:-1%;transform:translateX(-50%);width:84cqw;z-index:1;pointer-events:none;filter:drop-shadow(0 0 3cqw rgba(255,47,122,.55))}
+#heroWrap{max-width:66%;height:auto;width:66%;align-self:end;margin-bottom:-1cqw;z-index:2;
+  filter:drop-shadow(0 0 2.2cqw rgba(255,60,140,.4))}
+#stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(78% 68% at 50% 44%,transparent 52%,rgba(6,2,10,.72) 100%)}
 
 /* ===================== هدف المتابعين ===================== */
 #goalCard{position:relative;z-index:3;flex:0 0 auto;padding:1.2cqw 2.2cqw 1.5cqw;border-radius:2.6cqw;
@@ -274,10 +277,14 @@ body.demo #start{display:none}
 #queueCard{position:relative;padding:1.2cqw 1.6cqw 1.2cqw 2cqw;border-radius:2.8cqw;
   background:linear-gradient(90deg,rgba(52,12,34,.9),rgba(20,6,18,.9));
   border:1.6px solid rgba(255,120,180,.5);box-shadow:0 0 3cqw rgba(255,70,140,.28)}
-#queueCard::before{content:"💗";position:absolute;inset-inline-start:1.4cqw;top:50%;transform:translateY(-50%);
-  width:7.6cqw;height:7.6cqw;border-radius:2cqw;display:grid;place-items:center;font-size:4cqw;
-  background:linear-gradient(180deg,rgba(255,90,160,.35),rgba(255,40,120,.2));border:1px solid rgba(255,120,180,.5)}
-#queueCard .av{margin-inline-start:8.6cqw;background:linear-gradient(140deg,#ff8fc4,#ff3d8b);color:#fff}
+#likeBtn{flex:0 0 auto;width:8cqw;height:8cqw;border-radius:2.2cqw;cursor:pointer;border:1px solid rgba(255,120,180,.55);
+  font-size:4.2cqw;line-height:1;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(255,90,160,.4),rgba(255,40,120,.22));
+  box-shadow:0 0 2.4cqw rgba(255,61,139,.35);transition:transform .12s}
+#likeBtn:active{transform:scale(.9)}
+#likeBtn.pop{animation:likePop .4s ease-out}
+@keyframes likePop{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+#queueCard .av{background:linear-gradient(140deg,#ff8fc4,#ff3d8b);color:#fff}
 #queueCard .tx .t{color:#ffc3dd;font-size:2.2cqw}
 #queueCard .tx .u{font-size:2.8cqw}
 #followBtn{background:linear-gradient(180deg,#ff8fc4,#ff3d8b);color:#fff;box-shadow:0 0 3cqw rgba(255,61,139,.5)}
@@ -345,9 +352,10 @@ body.demo #start{display:none}
   <!-- القائمة والمتابعة -->
   <div id="queueRow">
     <div id="queueCard" class="card">
+      <button id="likeBtn" title="ابعت قلب">💗</button>
       <div class="av" id="qAv">?</div>
       <div class="tx">
-        <div class="t">التالي في الطابور</div>
+        <div class="t">متابعة جديدة · أهلاً وسهلاً في العيلة</div>
         <div class="u" id="qName">فولو عشان تظهر</div>
       </div>
     </div>
@@ -590,7 +598,7 @@ body.demo #start{display:none}
     border:1px solid rgba(255,120,140,.6);box-shadow:0 0 6cqw rgba(225,29,46,.6);transition:.25s}
   #banner.on{opacity:1;transform:scale(1)}
   #banner small{display:block;font-size:2.8cqw;font-weight:700;opacity:.9;margin-top:.8cqw}
-  #sndBtn{position:absolute;left:50%;bottom:2cqw;transform:translateX(-50%);z-index:18;
+  #sndBtn{position:absolute;left:50%;bottom:15cqw;transform:translateX(-50%);z-index:18;
     font-family:inherit;font-size:2.6cqw;font-weight:800;padding:1.4cqw 3cqw;border-radius:99cqw;cursor:pointer;
     border:1px solid rgba(120,190,255,.35);background:rgba(10,16,26,.85);color:#dbeaff;display:none}
   #sndBtn.on{display:block;animation:pulse2 1.6s infinite}
@@ -1101,9 +1109,7 @@ function handleRemote(m){
     return;
   }
   if(m.type==='follow' || m.type==='member'){
-    goalNow++; renderGoal();
-    enqueue(user);
-    banner('متابع جديد 🎉', '@'+user, 1800);
+    addFollower(user);
     return;
   }
   if(m.type==='comment' || m.type==='chat'){
@@ -1164,9 +1170,21 @@ function checkAudio(){
   setTimeout(()=>{ if(!AC || AC.state!=='running') $('#sndBtn').classList.add('on'); }, 700);
 }
 document.addEventListener('pointerdown', ()=>{ initAudio(); if(AC && AC.state==='running') $('#sndBtn').classList.remove('on'); });
-$('#followBtn').addEventListener('click', ()=>{
-  const u = pick(DEMO_USERS);
-  enqueue(u); banner('متابع جديد 🎉', '@'+u, 1600);
+function addFollower(name){
+  const u = (name || pick(DEMO_USERS)).toString().replace(/^@/,'');
+  if(!u) return;
+  goalNow++; renderGoal();
+  enqueue(u);
+  hearts(10); blush(1600);
+  if(SFX.hearts) SFX.hearts();
+  banner('متابع جديد 🎉', '@'+u, 1800);
+}
+$('#followBtn').addEventListener('click', ()=> addFollower());
+$('#likeBtn').addEventListener('click', (e)=>{
+  const b = e.currentTarget;
+  b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  hearts(12); blush(1400);
+  if(SFX.hearts) SFX.hearts();
 });
 $('#cfgBtn').addEventListener('click', ()=> $('#cfgPanel').classList.toggle('on'));
 $('#wsBtn').addEventListener('click', ()=>{ autoReconnect=true; connectWs($('#wsUrl').value.trim()); });
