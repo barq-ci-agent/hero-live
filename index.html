@@ -65,6 +65,9 @@ html,body{height:100%;overflow:hidden;background:#04060b;font-family:"Cairo",sys
 #heroWrap{position:relative;height:100%;aspect-ratio:400/458;max-width:96%;transform-origin:50% 85%;
   transition:transform .12s ease-out;will-change:transform}
 #heroWrap svg{width:100%;height:100%;overflow:visible;display:block}
+#eyes{transform-box:fill-box;transform-origin:center;transition:transform .12s}
+#heroWrap.pain #eyes{transform:scaleY(.35)}
+#heroWrap.dizzy #eyes{transform:scaleY(.2) rotate(-6deg)}
 #heroWrap.hitL{animation:hitL .45s cubic-bezier(.2,.8,.3,1)}
 #heroWrap.hitR{animation:hitR .45s cubic-bezier(.2,.8,.3,1)}
 @keyframes hitL{0%{transform:rotate(0) translateX(0)}25%{transform:rotate(-7deg) translateX(-2.2cqw)}60%{transform:rotate(3deg) translateX(1cqw)}100%{transform:rotate(0)}}
@@ -78,7 +81,7 @@ html,body{height:100%;overflow:hidden;background:#04060b;font-family:"Cairo",sys
 .ov{position:absolute;pointer-events:none;opacity:0;transition:opacity .18s;will-change:opacity,transform}
 .ov.on{opacity:1}
 #ovSlap{transform:rotate(-14deg) scale(.6)}
-#ovSlap svg{width:100%;height:auto;display:block;opacity:.85;filter:drop-shadow(0 0 .5cqw rgba(255,0,40,.55))}
+#ovSlap svg{width:100%;height:auto;display:block;opacity:.72;filter:drop-shadow(0 0 .4cqw rgba(255,0,40,.45))}
 #ovSlap.on{transform:rotate(-14deg) scale(1);animation:stampIn .25s ease-out}
 @keyframes stampIn{0%{transform:rotate(-30deg) scale(1.9);opacity:0}60%{transform:rotate(-12deg) scale(.94);opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:1}}
 #ovCake{left:8%;top:16%;width:84%;height:52%;
@@ -213,6 +216,7 @@ body.demo #start{display:none}
 <div id="app">
   <div id="proj"></div>
   <div id="banner"></div>
+  <button id="sndBtn">🔊 دوس مرة عشان الصوت</button>
   <button id="cfgBtn" title="إعدادات">⚙</button>
 
   <!-- شريط علوي -->
@@ -440,7 +444,7 @@ body.demo #start{display:none}
 </div>
 <style>
   /* ضبط أماكن طبقات التفاعل على وش الشخصية */
-  #ovSlap{left:11%;top:37%;width:38%}
+  #ovSlap{left:9%;top:44%;width:25%}
   #ovCake{left:22%;top:29%;width:56%;height:29%}
   #ovWet{left:20%;top:28%;width:60%;height:34%}
   #ovTears{top:0;left:0;width:100%;height:100%}
@@ -456,6 +460,11 @@ body.demo #start{display:none}
     border:1px solid rgba(255,120,140,.6);box-shadow:0 0 6cqw rgba(225,29,46,.6);transition:.25s}
   #banner.on{opacity:1;transform:scale(1)}
   #banner small{display:block;font-size:2.8cqw;font-weight:700;opacity:.9;margin-top:.8cqw}
+  #sndBtn{position:absolute;left:50%;bottom:1.5cqw;transform:translateX(-50%);z-index:18;
+    font-family:inherit;font-size:2.6cqw;font-weight:800;padding:1.4cqw 3cqw;border-radius:99cqw;cursor:pointer;
+    border:1px solid rgba(120,190,255,.35);background:rgba(10,16,26,.85);color:#dbeaff;display:none}
+  #sndBtn.on{display:block;animation:pulse2 1.6s infinite}
+  @keyframes pulse2{50%{opacity:.55}}
   body.stream #cfgPanel{display:none!important}
 </style>
 <script>
@@ -719,7 +728,7 @@ function hit(atk, user, giftName, coins){
   switch(atk){
     case 'slap': {
       projectile('🖐️', {x:W*1.1, y:fc.y-40}, {x:fc.x, y:fc.y-20}, ()=>{
-        showOv('ovSlap', 1400); cls(hero, 'hitL', 460);
+        showOv('ovSlap', 1400); cls(hero, 'hitL', 460); cls(hero,'pain',520);
         SFX.slap(); burst(fc.x, fc.y-20, '#ff3b5c', 26, 9);
         $('#shake').classList.remove('on'); void $('#shake').offsetWidth; $('#shake').classList.add('on');
         $('#hitText').textContent = 'كف!'; cls($('#hitText'),'show',900);
@@ -735,7 +744,7 @@ function hit(atk, user, giftName, coins){
       break; }
     case 'hammer': {
       projectile('🔨', {x:W*0.5, y:-80}, {x:fc.x, y:fc.y-70}, ()=>{
-        cls(hero,'squash',420); showOv('ovStars', 2200);
+        cls(hero,'squash',420); cls(hero,'pain',600); showOv('ovStars', 2200);
         SFX.hammer(); burst(fc.x, fc.y-60, '#ffcf4a', 22, 10);
         $('#shake').classList.remove('on'); void $('#shake').offsetWidth; $('#shake').classList.add('on');
         $('#hitText').textContent = 'شاكوش!'; cls($('#hitText'),'show',900);
@@ -949,6 +958,7 @@ function startDemo(){
 /* ---------------- الواجهة ---------------- */
 function start(){
   initAudio();
+  checkAudio();
   $('#start').style.display='none';
   state.started = true;
   state.timeLeft = state.roundLen;
@@ -965,6 +975,11 @@ function startDemoIfIdle(){
 }
 
 $('#startBtn').addEventListener('click', start);
+$('#sndBtn').addEventListener('click', ()=>{ initAudio(); $('#sndBtn').classList.remove('on'); });
+function checkAudio(){
+  setTimeout(()=>{ if(!AC || AC.state!=='running') $('#sndBtn').classList.add('on'); }, 700);
+}
+document.addEventListener('pointerdown', ()=>{ initAudio(); if(AC && AC.state==='running') $('#sndBtn').classList.remove('on'); });
 $('#followBtn').addEventListener('click', ()=>{
   const u = pick(DEMO_USERS);
   enqueue(u); banner('متابع جديد 🎉', '@'+u, 1600);
