@@ -330,9 +330,11 @@ body.demo #start{display:none}
     </div>
   </div>
 
+  <div id="demoBadge"><span>نسخة تجريبية — الأسماء والأرقام ديمو مش حقيقية</span></div>
+
   <!-- هدف المتابعين -->
   <div id="goalCard">
-    <div class="top"><span>هدف المتابعين</span><b id="goalNum">3,643/4,000</b></div>
+    <div class="top"><span>هدف المتابعين<i class="demoTag">ديمو</i></span><b id="goalNum">3,643/4,000</b></div>
     <div id="goalBar"><div id="goalFill"></div><span id="goalPct">91%</span></div>
   </div>
 
@@ -342,6 +344,7 @@ body.demo #start{display:none}
       <span class="who"><span class="flare">⚡</span> الأول <b id="cdLeader">لسه مفيش</b> هيضرب الكل</span>
       <span class="cd" id="cdTime">01:00</span>
     </div>
+    <div id="boardCap">أعلى ٣ داعمين <i class="demoTag">ديمو</i></div>
     <div id="board">
       <div class="sup p1 empty"><span class="rank">1</span><div class="av">?</div><div class="nm">—</div><div class="sc">0</div></div>
       <div class="sup p2 empty"><span class="rank">2</span><div class="av">?</div><div class="nm">—</div><div class="sc">0</div></div>
@@ -611,6 +614,18 @@ body.demo #start{display:none}
   opacity:0;transition:opacity .7s ease;pointer-events:none}
 #heroWrap.m3d #c3d{opacity:1}
 #heroWrap.m3d > svg{opacity:0;transition:opacity .5s ease}
+/* ===================== وضع التطوير + توضيح الديمو ===================== */
+#cfgBtn{display:none}
+body.dev #cfgBtn{display:block}
+.demoTag{display:inline-block;font-style:normal;font-size:1.9cqw;font-weight:900;color:#160716;
+  background:#ffcf4a;border-radius:99px;padding:.15cqw 1.1cqw;margin-inline-start:1cqw;vertical-align:middle;letter-spacing:0}
+#demoBadge{display:flex;justify-content:center;align-items:center;gap:1cqw;margin:.5cqw 0 .1cqw;
+  font-size:2.05cqw;font-weight:800;color:#ffe9a8;letter-spacing:0}
+#demoBadge span{background:rgba(255,207,74,.14);border:1px solid rgba(255,207,74,.45);
+  border-radius:99px;padding:.45cqw 1.8cqw;white-space:nowrap}
+#demoBadge.off{display:none}
+#boardCap{display:flex;justify-content:center;align-items:center;font-size:1.95cqw;font-weight:800;
+  color:#9fb6d6;margin-bottom:.3cqw;letter-spacing:0}
 </style>
 <script>
 /* =========================================================
@@ -621,6 +636,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const params = new URLSearchParams(location.search);
 const STREAM = params.has('stream');
 const DEMO = params.has('auto') || params.has('demo');
+if(params.has('dev')) document.body.classList.add('dev');
 if (STREAM) document.body.classList.add('stream');
 if (DEMO) document.body.classList.add('demo');
 
@@ -1090,7 +1106,7 @@ function endRound(){
 
 /* ---------------- الويب سوكيت ---------------- */
 let ws=null, autoReconnect=true;
-function setWs(on){ const s=$('#wsState'); s.classList.toggle('on', !!on); s.querySelector('span').textContent = on?'متصل بالبريدج':'مش متصل'; }
+function setWs(on){ const bd=$('#demoBadge'); if(bd) bd.classList.toggle('off', !!on); const s=$('#wsState'); s.classList.toggle('on', !!on); s.querySelector('span').textContent = on?'متصل بالبريدج':'مش متصل'; }
 function connectWs(url){
   try{ if(ws){ ws.onclose=null; ws.close(); } }catch(e){}
   setWs(false);
@@ -1193,7 +1209,7 @@ $('#likeBtn').addEventListener('click', (e)=>{
   hearts(12); blush(1400);
   if(SFX.hearts) SFX.hearts();
 });
-$('#cfgBtn').addEventListener('click', ()=> $('#cfgPanel').classList.toggle('on'));
+$('#cfgBtn').addEventListener('click', ()=>{ if(document.body.classList.contains('dev')) $('#cfgPanel').classList.toggle('on'); });
 $('#wsBtn').addEventListener('click', ()=>{ autoReconnect=true; connectWs($('#wsUrl').value.trim()); });
 $('#demoBtn').addEventListener('click', ()=>{ startDemo(); banner('تجربة تلقائية', 'الهدايا بتيجي لوحدها', 1500); });
 $('#resetBtn').addEventListener('click', ()=>{
@@ -1204,7 +1220,7 @@ $('#resetBtn').addEventListener('click', ()=>{
 });
 window.addEventListener('keydown', e=>{
   const k = e.key.toLowerCase();
-  if(k==='h') $('#cfgPanel').classList.toggle('on');
+  if(k==='h' && document.body.classList.contains('dev')) $('#cfgPanel').classList.toggle('on');
   if(k==='d') startDemo();
   if(k==='r') $('#resetBtn').click();
 });
