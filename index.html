@@ -62,7 +62,7 @@ html,body{height:100%;overflow:hidden;background:#04060b;font-family:"Cairo",sys
   background:radial-gradient(circle,rgba(225,29,46,.26) 0%,rgba(225,29,46,.07) 46%,transparent 72%);
   filter:blur(1cqw);animation:breathe 4s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.08);opacity:.85}}
-#heroWrap{position:relative;height:100%;aspect-ratio:400/430;max-width:96%;transform-origin:50% 85%;
+#heroWrap{position:relative;height:100%;aspect-ratio:400/458;max-width:96%;transform-origin:50% 85%;
   transition:transform .12s ease-out;will-change:transform}
 #heroWrap svg{width:100%;height:100%;overflow:visible;display:block}
 #heroWrap.hitL{animation:hitL .45s cubic-bezier(.2,.8,.3,1)}
@@ -122,16 +122,16 @@ html,body{height:100%;overflow:hidden;background:#04060b;font-family:"Cairo",sys
   background:linear-gradient(90deg,rgba(255,59,92,.16),rgba(255,59,92,.32),rgba(255,59,92,.16));
   border:1px solid rgba(255,59,92,.35);color:#ffd9df}
 #countdown b{color:#fff;font-weight:900}
-#countdown .who{display:flex;align-items:center;gap:.8cqw;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#countdown .who{display:block;min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:2.4cqw}
 #countdown .cd{font-size:3.6cqw;background:rgba(0,0,0,.35);padding:.2cqw 1.6cqw;border-radius:99cqw}
 #countdown .cd{font-variant-numeric:tabular-nums;color:#ffb3be;font-weight:900}
-#countdown .flare{animation:flare 1.6s ease-in-out infinite}
+#countdown .flare{animation:flare 1.6s ease-in-out infinite;margin-inline-end:.6cqw}
 @keyframes flare{50%{opacity:.5}}
 #board{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2cqw}
 .sup{display:flex;align-items:center;gap:1.2cqw;padding:1.2cqw 1.4cqw;border-radius:2.4cqw;
   background:linear-gradient(180deg,rgba(22,32,52,.9),rgba(12,18,30,.92));
   border:1px solid rgba(120,190,255,.14);position:relative;overflow:hidden;min-width:0}
-.sup .rank{position:absolute;top:.5cqw;left:.8cqw;font-size:2.2cqw;font-weight:900;color:#7f93b3}
+.sup .rank{position:absolute;top:.3cqw;left:.7cqw;font-size:1.9cqw;font-weight:900;color:#8ea3c2;opacity:.8}
 .sup .av{width:6.2cqw;height:6.2cqw;border-radius:50%;display:grid;place-items:center;font-size:3cqw;font-weight:900;color:#04121a;flex:0 0 auto;
   background:linear-gradient(140deg,#7de8ff,#38a3ff)}
 .sup .nm{font-size:2.4cqw;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
@@ -241,13 +241,13 @@ body.demo #start{display:none}
     <div id="whoTag"><span class="dot"></span><span id="whoName">مشاهد</span></div>
     <div id="hitText"></div>
     <div id="heroWrap">
-      <svg viewBox="0 40 400 430" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 12 400 458" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="furG" cx=".42" cy=".3" r=".8">
-            <stop offset="0" stop-color="#a7b0ba"/><stop offset=".5" stop-color="#79828d"/><stop offset="1" stop-color="#4c535b"/>
+            <stop offset="0" stop-color="#aab3bd"/><stop offset=".5" stop-color="#7b848f"/><stop offset="1" stop-color="#4b525a"/>
           </radialGradient>
-          <radialGradient id="furLight" cx=".45" cy=".3" r=".6">
-            <stop offset="0" stop-color="#c3cbd5"/><stop offset="1" stop-color="#87909b" stop-opacity="0"/>
+          <radialGradient id="furLight" cx=".45" cy=".3" r=".62">
+            <stop offset="0" stop-color="#c6ced8"/><stop offset="1" stop-color="#87909b" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="earIn" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#4a4f57"/><stop offset="1" stop-color="#22262c"/>
@@ -261,115 +261,107 @@ body.demo #start{display:none}
           <linearGradient id="tongueG" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#ff6b7d"/><stop offset="1" stop-color="#c2182c"/>
           </linearGradient>
-          <radialGradient id="rimLight" cx=".5" cy=".5" r=".5">
-            <stop offset=".55" stop-color="#e11d2e" stop-opacity="0"/><stop offset="1" stop-color="#ff2b45" stop-opacity=".45"/>
-          </radialGradient>
           <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%">
             <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".55"/>
           </filter>
         </defs>
 
-        <ellipse cx="200" cy="466" rx="128" ry="14" fill="#000" opacity=".45"/>
+        <ellipse cx="200" cy="466" rx="126" ry="12" fill="#000" opacity=".4"/>
 
-        <!-- ===== الودان ===== -->
-        <g id="ears">
-          <path d="M132 168 C 104 116 94 60 116 40 C 152 54 184 90 196 126 Z" fill="url(#furG)" stroke="#3b4148" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M136 152 C 118 112 112 74 122 58 C 146 72 168 96 178 120 Z" fill="url(#earIn)"/>
-          <path d="M268 168 C 296 116 306 60 284 40 C 248 54 216 90 204 126 Z" fill="url(#furG)" stroke="#3b4148" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M264 152 C 282 112 288 74 278 58 C 254 72 232 96 222 120 Z" fill="url(#earIn)"/>
-        </g>
-
-        <!-- ===== الهودي ===== -->
         <g id="body">
-          <path d="M58 470 L68 396 C78 346 122 318 200 318 C278 318 322 346 332 396 L342 470 Z" fill="url(#hoodG)" stroke="#2b303a" stroke-width="3"/>
-          <path d="M132 322 C 148 300 252 300 268 322 C 244 310 156 310 132 322 Z" fill="#e11d2e"/>
-          <path d="M84 404 C 100 358 134 336 200 336 C 266 336 300 358 316 404" fill="none" stroke="#e11d2e" stroke-width="8" opacity=".9" stroke-linecap="round"/>
-          <path d="M168 330 q -10 44 -4 80" fill="none" stroke="#e11d2e" stroke-width="7" stroke-linecap="round"/>
-          <path d="M232 330 q 10 44 4 80" fill="none" stroke="#e11d2e" stroke-width="7" stroke-linecap="round"/>
-          <rect x="161" y="404" width="10" height="18" rx="5" fill="#c9ced6"/>
-          <rect x="229" y="404" width="10" height="18" rx="5" fill="#c9ced6"/>
-          <g id="logo" transform="translate(200 420)">
-            <path d="M-36 -14 L-36 12 L-22 12 L-22 -2 L-10 12 L10 12 L22 -2 L22 12 L36 12 L36 -14 L22 -14 L13 0 L4 -14 L-4 -14 L-13 0 L-22 -14 Z" fill="#e11d2e"/>
-            <text x="0" y="32" text-anchor="middle" font-family="Cairo,Arial" font-size="16" font-weight="900" fill="#eef2f7" letter-spacing="1.5">MHERO</text>
+          <path d="M58 470 L68 398 C78 348 122 320 200 320 C278 320 322 348 332 398 L342 470 Z" fill="url(#hoodG)" stroke="#2b303a" stroke-width="3"/>
+          <path d="M124 332 C 140 298 260 298 276 332 C 250 318 150 318 124 332 Z" fill="#e11d2e"/>
+          <path d="M172 324 L 200 366 L 228 324" fill="none" stroke="#e11d2e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M166 330 q -12 42 -6 78" fill="none" stroke="#e11d2e" stroke-width="7" stroke-linecap="round"/>
+          <path d="M234 330 q 12 42 6 78" fill="none" stroke="#e11d2e" stroke-width="7" stroke-linecap="round"/>
+          <rect x="157" y="404" width="10" height="18" rx="5" fill="#c9ced6"/>
+          <rect x="233" y="404" width="10" height="18" rx="5" fill="#c9ced6"/>
+          <path d="M60 466 L340 466" stroke="#e11d2e" stroke-width="7" opacity=".55"/>
+          <g id="logo" transform="translate(200 424)">
+            <path d="M-34 -13 L-34 11 L-21 11 L-21 -2 L-10 11 L10 11 L21 -2 L21 11 L34 11 L34 -13 L21 -13 L13 0 L4 -13 L-4 -13 L-13 0 L-21 -13 Z" fill="#e11d2e"/>
+            <text x="0" y="30" text-anchor="middle" font-family="Cairo,Arial" font-size="15" font-weight="900" fill="#eef2f7" letter-spacing="1.4">MHERO</text>
           </g>
-          <path d="M92 470 C 96 436 114 418 138 418 C 150 418 158 428 158 440 C 158 458 148 470 136 470 Z" fill="#7d8691" stroke="#3b4148" stroke-width="2"/>
-          <path d="M308 470 C 304 436 286 418 262 418 C 250 418 242 428 242 440 C 242 458 252 470 264 470 Z" fill="#7d8691" stroke="#3b4148" stroke-width="2"/>
+          <path d="M90 470 C 94 438 112 420 136 420 C 148 420 156 430 156 442 C 156 458 146 470 134 470 Z" fill="#7d8691" stroke="#3b4148" stroke-width="2"/>
+          <path d="M310 470 C 306 438 288 420 264 420 C 252 420 244 430 244 442 C 244 458 254 470 266 470 Z" fill="#7d8691" stroke="#3b4148" stroke-width="2"/>
         </g>
 
-        <!-- ===== الراس ===== -->
         <g id="head">
           <path id="fur" fill="url(#furG)" stroke="#3b4148" stroke-width="2.5" stroke-linejoin="round"/>
-          <path id="furLight2" fill="url(#furLight)" opacity=".75"/>
-          <ellipse cx="200" cy="222" rx="86" ry="76" fill="#98a1ac" opacity=".35"/>
+          <path id="furLight2" fill="url(#furLight)" opacity=".7"/>
 
-          <!-- العيون -->
+          <g id="ears">
+            <path d="M136 176 C 110 122 100 62 120 40 C 156 56 186 94 198 132 Z" fill="url(#furG)" stroke="#3b4148" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M140 160 C 122 118 116 78 126 60 C 150 76 172 102 182 128 Z" fill="url(#earIn)"/>
+            <path d="M264 176 C 290 122 300 62 280 40 C 244 56 214 94 202 132 Z" fill="url(#furG)" stroke="#3b4148" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M260 160 C 278 118 284 78 274 60 C 250 76 228 102 218 128 Z" fill="url(#earIn)"/>
+          </g>
+
+          <ellipse cx="200" cy="226" rx="84" ry="74" fill="#9ba4af" opacity=".3"/>
+
           <g id="eyes">
-            <ellipse cx="154" cy="198" rx="33" ry="35" fill="#f7fafd"/>
-            <ellipse cx="246" cy="198" rx="33" ry="35" fill="#f7fafd"/>
-            <ellipse cx="154" cy="200" rx="19" ry="20" fill="#8a4bff"/>
-            <ellipse cx="246" cy="200" rx="19" ry="20" fill="#8a4bff"/>
-            <ellipse cx="154" cy="200" rx="9" ry="11" fill="#140a24"/>
-            <ellipse cx="246" cy="200" rx="9" ry="11" fill="#140a24"/>
-            <circle cx="145" cy="188" r="7" fill="#fff" opacity=".95"/>
-            <circle cx="237" cy="188" r="7" fill="#fff" opacity=".95"/>
+            <ellipse cx="154" cy="202" rx="33" ry="35" fill="#f7fafd"/>
+            <ellipse cx="246" cy="202" rx="33" ry="35" fill="#f7fafd"/>
+            <ellipse cx="154" cy="204" rx="19" ry="20" fill="#8a4bff"/>
+            <ellipse cx="246" cy="204" rx="19" ry="20" fill="#8a4bff"/>
+            <ellipse cx="154" cy="204" rx="9" ry="11" fill="#140a24"/>
+            <ellipse cx="246" cy="204" rx="9" ry="11" fill="#140a24"/>
+            <circle cx="145" cy="192" r="7" fill="#fff" opacity=".95"/>
+            <circle cx="237" cy="192" r="7" fill="#fff" opacity=".95"/>
             <g id="eyesX" opacity="0">
-              <path d="M132 178 L 176 218 M176 178 L 132 218" stroke="#ff4d6a" stroke-width="8" stroke-linecap="round"/>
-              <path d="M268 178 L 224 218 M224 178 L 268 218" stroke="#ff4d6a" stroke-width="8" stroke-linecap="round"/>
+              <path d="M132 182 L 176 222 M176 182 L 132 222" stroke="#ff4d6a" stroke-width="8" stroke-linecap="round"/>
+              <path d="M268 182 L 224 222 M224 182 L 268 222" stroke="#ff4d6a" stroke-width="8" stroke-linecap="round"/>
             </g>
             <g id="eyesHeart" opacity="0">
-              <path d="M154 218 c-18-14-28-24-28-36 c0-10 8-15 15-15 c6 0 10 3 13 8 c3-5 7-8 13-8 c7 0 15 5 15 15 c0 12-10 22-28 36 z" fill="#ff4d7a"/>
-              <path d="M246 218 c-18-14-28-24-28-36 c0-10 8-15 15-15 c6 0 10 3 13 8 c3-5 7-8 13-8 c7 0 15 5 15 15 c0 12-10 22-28 36 z" fill="#ff4d7a"/>
+              <path d="M154 222 c-18-14-28-24-28-36 c0-10 8-15 15-15 c6 0 10 3 13 8 c3-5 7-8 13-8 c7 0 15 5 15 15 c0 12-10 22-28 36 z" fill="#ff4d7a"/>
+              <path d="M246 222 c-18-14-28-24-28-36 c0-10 8-15 15-15 c6 0 10 3 13 8 c3-5 7-8 13-8 c7 0 15 5 15 15 c0 12-10 22-28 36 z" fill="#ff4d7a"/>
             </g>
             <g id="lids" opacity="0">
-              <path d="M122 194 q 32 -24 64 0" fill="none" stroke="#4a5158" stroke-width="10" stroke-linecap="round"/>
-              <path d="M214 194 q 32 -24 64 0" fill="none" stroke="#4a5158" stroke-width="10" stroke-linecap="round"/>
+              <path d="M122 198 q 32 -24 64 0" fill="none" stroke="#4a5158" stroke-width="10" stroke-linecap="round"/>
+              <path d="M214 198 q 32 -24 64 0" fill="none" stroke="#4a5158" stroke-width="10" stroke-linecap="round"/>
             </g>
           </g>
 
-          <!-- حواجب -->
-          <path d="M120 152 q 34 -16 66 4" fill="none" stroke="#3b4148" stroke-width="11" stroke-linecap="round"/>
-          <path d="M280 152 q -34 -16 -66 4" fill="none" stroke="#3b4148" stroke-width="11" stroke-linecap="round"/>
+          <path d="M120 156 q 34 -16 66 4" fill="none" stroke="#3b4148" stroke-width="11" stroke-linecap="round"/>
+          <path d="M280 156 q -34 -16 -66 4" fill="none" stroke="#3b4148" stroke-width="11" stroke-linecap="round"/>
 
-          <!-- المناخير -->
-          <ellipse cx="200" cy="252" rx="46" ry="30" fill="#a3acb7" opacity=".45"/>
-          <path d="M200 236 L 182 250 q 18 18 36 0 Z" fill="#2b2f36"/>
-          <ellipse cx="192" cy="244" rx="7" ry="3.5" fill="#565c65"/>
+          <ellipse cx="200" cy="256" rx="46" ry="30" fill="#a3acb7" opacity=".4"/>
+          <path d="M200 240 L 182 254 q 18 18 36 0 Z" fill="#2b2f36"/>
+          <ellipse cx="192" cy="248" rx="7" ry="3.5" fill="#565c65"/>
 
-          <!-- البق -->
           <g id="mouth">
-            <path id="mouthOpen" d="M158 268 q 42 -10 84 0 q -10 56 -42 56 q -32 0 -42 -56 Z" fill="#2a0d16"/>
-            <path d="M160 270 q 40 -8 80 0 q -8 14 -40 14 q -32 0 -40 -14 Z" fill="#f7f9fc"/>
-            <path d="M170 272 l 10 24 l 8 -24 Z" fill="#fff"/>
-            <path d="M230 272 l -10 24 l -8 -24 Z" fill="#fff"/>
-            <path id="tongue" d="M186 306 q 14 -14 28 0 q -4 20 -14 20 q -10 0 -14 -20 Z" fill="url(#tongueG)"/>
-            <path id="mouthGrit" d="M164 280 q 36 8 72 0 q -6 18 -36 18 q -30 0 -36 -18 Z" fill="#2a0d16" opacity="0"/>
-            <path id="mouthOuch" d="M172 284 q 28 -12 56 0 q -6 26 -28 26 q -22 0 -28 -26 Z" fill="#2a0d16" opacity="0"/>
-            <path id="mouthSad" d="M174 300 q 26 -16 52 0" fill="none" stroke="#2a0d16" stroke-width="8" stroke-linecap="round" opacity="0"/>
+            <path id="mouthOpen" d="M158 272 q 42 -10 84 0 q -10 56 -42 56 q -32 0 -42 -56 Z" fill="#2a0d16"/>
+            <path d="M160 274 q 40 -8 80 0 q -8 14 -40 14 q -32 0 -40 -14 Z" fill="#f7f9fc"/>
+            <path d="M170 276 l 10 24 l 8 -24 Z" fill="#fff"/>
+            <path d="M230 276 l -10 24 l -8 -24 Z" fill="#fff"/>
+            <path id="tongue" d="M186 310 q 14 -14 28 0 q -4 20 -14 20 q -10 0 -14 -20 Z" fill="url(#tongueG)"/>
+            <path id="mouthGrit" d="M164 284 q 36 8 72 0 q -6 18 -36 18 q -30 0 -36 -18 Z" fill="#2a0d16" opacity="0"/>
+            <path id="mouthOuch" d="M172 288 q 28 -12 56 0 q -6 26 -28 26 q -22 0 -28 -26 Z" fill="#2a0d16" opacity="0"/>
+            <path id="mouthSad" d="M174 304 q 26 -16 52 0" fill="none" stroke="#2a0d16" stroke-width="8" stroke-linecap="round" opacity="0"/>
           </g>
 
-          <ellipse id="blushL" cx="120" cy="250" rx="20" ry="11" fill="#ff6f91" opacity="0"/>
-          <ellipse id="blushR" cx="280" cy="250" rx="20" ry="11" fill="#ff6f91" opacity="0"/>
+          <ellipse id="blushL" cx="118" cy="254" rx="20" ry="11" fill="#ff6f91" opacity="0"/>
+          <ellipse id="blushR" cx="282" cy="254" rx="20" ry="11" fill="#ff6f91" opacity="0"/>
 
           <g id="tears" opacity="0">
-            <path d="M146 224 q 12 22 0 34 q -12 -12 0 -34" fill="#7fd8ff"/>
-            <path d="M254 224 q 12 22 0 34 q -12 -12 0 -34" fill="#7fd8ff"/>
+            <path d="M146 228 q 12 22 0 34 q -12 -12 0 -34" fill="#7fd8ff"/>
+            <path d="M254 228 q 12 22 0 34 q -12 -12 0 -34" fill="#7fd8ff"/>
           </g>
 
-          <!-- الهيدفون -->
-          <path d="M96 176 C 96 92 146 48 200 48 C 254 48 304 92 304 176" fill="none" stroke="#14171d" stroke-width="17" stroke-linecap="round"/>
-          <path d="M96 176 C 96 92 146 48 200 48 C 254 48 304 92 304 176" fill="none" stroke="#e11d2e" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
+          <path d="M94 182 C 94 96 144 52 200 52 C 256 52 306 96 306 182" fill="none" stroke="#14171d" stroke-width="17" stroke-linecap="round"/>
+          <path d="M94 182 C 94 96 144 52 200 52 C 256 52 306 96 306 182" fill="none" stroke="#e11d2e" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
           <g id="cupL">
-            <rect x="42" y="150" width="62" height="96" rx="28" fill="url(#cupG)" stroke="#3a4048" stroke-width="3"/>
-            <rect x="50" y="162" width="46" height="72" rx="21" fill="#191d24"/>
-            <path d="M58 218 L58 178 L67 191 L76 178 L85 191 L85 218 Z" fill="#e11d2e" transform="translate(0 -4) scale(.92)"/>
+            <rect x="40" y="154" width="62" height="96" rx="28" fill="url(#cupG)" stroke="#3a4048" stroke-width="3"/>
+            <rect x="48" y="166" width="46" height="72" rx="21" fill="#191d24"/>
+            <path d="M56 222 L56 182 L65 195 L74 182 L83 195 L83 222 Z" fill="#e11d2e" transform="translate(0 -4) scale(.92)"/>
           </g>
           <g id="cupR">
-            <rect x="296" y="150" width="62" height="96" rx="28" fill="url(#cupG)" stroke="#3a4048" stroke-width="3"/>
-            <rect x="304" y="162" width="46" height="72" rx="21" fill="#191d24"/>
-            <path d="M312 218 L312 178 L321 191 L330 178 L339 191 L339 218 Z" fill="#e11d2e" transform="translate(0 -4) scale(.92)"/>
+            <rect x="298" y="154" width="62" height="96" rx="28" fill="url(#cupG)" stroke="#3a4048" stroke-width="3"/>
+            <rect x="306" y="166" width="46" height="72" rx="21" fill="#191d24"/>
+            <path d="M314 222 L314 182 L323 195 L332 182 L341 195 L341 222 Z" fill="#e11d2e" transform="translate(0 -4) scale(.92)"/>
           </g>
         </g>
       </svg>
+
 
       <div class="ov" id="ovSlap">🖐</div>
       <div class="ov" id="ovCake"></div>
@@ -435,7 +427,7 @@ body.demo #start{display:none}
   /* ضبط أماكن طبقات التفاعل على وش الشخصية */
   #ovSlap{left:20%;top:38%;font-size:10cqw}
   #ovCake{left:14%;top:24%;width:72%;height:36%}
-  #ovWet{left:16%;top:24%;width:68%;height:38%}
+  #ovWet{left:22%;top:30%;width:56%;height:30%}
   #ovTears{top:0;left:0;width:100%;height:100%}
   #ovStars{top:-2%}
   #ovSlash{left:12%;top:30%;width:76%;height:34%;font-size:9cqw}
@@ -471,18 +463,23 @@ const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
 let seed = 1337;
 const srand = ()=>{ seed = (seed*16807)%2147483647; return seed/2147483647; };
 function furPath(cx,cy,rx,ry,N,tuftMin,tuftMax){
-  let d='';
-  for(let i=0;i<=N;i++){
+  const pts=[];
+  for(let i=0;i<N;i++){
     const a = i/N*Math.PI*2;
-    const tuft = (i%2===0) ? tuftMin+srand()*(tuftMax-tuftMin) : srand()*3;
-    const x = cx + Math.cos(a)*(rx+tuft);
-    const y = cy + Math.sin(a)*(ry+tuft);
-    d += (i===0?`M${x.toFixed(1)} ${y.toFixed(1)}`:` L${x.toFixed(1)} ${y.toFixed(1)}`);
+    let tuft = (i%2===0) ? tuftMin+srand()*(tuftMax-tuftMin) : srand()*4;
+    const side = Math.abs(Math.cos(a));
+    if(side>0.75) tuft += 6+srand()*10;
+    pts.push({x:cx+Math.cos(a)*(rx+tuft), y:cy+Math.sin(a)*(ry+tuft)});
+  }
+  let d = `M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for(let i=1;i<=N;i++){
+    const p = pts[i%N], q = pts[(i+1)%N];
+    d += ` Q${p.x.toFixed(1)} ${p.y.toFixed(1)} ${((p.x+q.x)/2).toFixed(1)} ${((p.y+q.y)/2).toFixed(1)}`;
   }
   return d+' Z';
 }
-$('#fur').setAttribute('d', furPath(200,208,104,96,72,4,22));
-$('#furLight2').setAttribute('d', furPath(200,204,86,80,72,2,12));
+$('#fur').setAttribute('d', furPath(200,214,104,96,30,10,26));
+$('#furLight2').setAttribute('d', furPath(200,206,80,74,26,4,14));
 
 /* ---------------- الأصوات ---------------- */
 let AC=null;
