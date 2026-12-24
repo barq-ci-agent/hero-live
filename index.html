@@ -214,6 +214,87 @@ body.demo #start{display:none}
 #shake{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at 50% 50%,rgba(255,40,80,.35),transparent 65%);opacity:0}
 #shake.on{animation:shakeFlash .35s ease-out}
 @keyframes shakeFlash{0%{opacity:.9}100%{opacity:0}}
+
+/* ===================== SCENE: أوضة نيون + كرسي جيمنج ===================== */
+#stage{align-items:end;justify-items:center;background:#0a0411}
+#room{position:absolute;inset:0;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(54% 40% at 50% 54%, rgba(255,60,130,.44) 0%, rgba(255,60,130,0) 70%),
+    radial-gradient(48% 36% at 16% 32%, rgba(150,70,255,.36) 0%, rgba(150,70,255,0) 72%),
+    radial-gradient(42% 32% at 86% 66%, rgba(60,190,255,.22) 0%, rgba(60,190,255,0) 74%),
+    linear-gradient(180deg,#1b0a28 0%,#150722 42%,#0a0411 100%)}
+#room .led{position:absolute;height:.45cqw;border-radius:99px;opacity:.85;filter:blur(.15cqw)}
+#room .led.a{left:6%;right:6%;top:26%;background:linear-gradient(90deg,transparent,#ff3d8b,#b26bff,transparent);box-shadow:0 0 2cqw rgba(255,61,139,.55)}
+#room .led.b{left:10%;right:10%;top:30%;background:linear-gradient(90deg,transparent,#5ad1ff,transparent);opacity:.35}
+#room .mon{position:absolute;border-radius:1.4cqw;background:linear-gradient(160deg,rgba(60,20,90,.95),rgba(12,6,20,.95));
+  border:1px solid rgba(255,110,180,.5);box-shadow:0 0 3.4cqw rgba(255,60,140,.4),inset 0 0 2.4cqw rgba(140,90,255,.35);
+  display:grid;place-items:center;overflow:hidden;filter:blur(.18cqw)}
+#room .mon i{font-style:normal;font-weight:900;font-size:4cqw;letter-spacing:.4cqw;
+  color:#ff8fc4;text-shadow:0 0 1.6cqw #ff3d8b,0 0 3.6cqw rgba(255,61,139,.7)}
+#room .mon.r{right:-6%;top:34%;width:44%;height:26%;transform:rotate(-4deg)}
+#room .mon.l{left:-10%;top:40%;width:34%;height:20%;transform:rotate(4deg);opacity:.6}
+#room .mon.r2{right:6%;top:16%;width:24%;height:11%;transform:rotate(-4deg);opacity:.5}
+#room .mon.r2 i{font-size:2.2cqw}
+#room .plant{position:absolute;left:2%;bottom:8%;width:26%;height:44%;opacity:.5;filter:blur(.1cqw)}
+#room .floor{position:absolute;left:-10%;right:-10%;bottom:-6%;height:26%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,60,130,.4),transparent 72%);filter:blur(1cqw)}
+#chair{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);width:104cqw;z-index:1;pointer-events:none}
+#heroWrap{max-width:94%;height:auto;width:94%;align-self:end;margin-bottom:-1cqw;z-index:2}
+
+/* ===================== هدف المتابعين ===================== */
+#goalCard{position:relative;z-index:3;flex:0 0 auto;padding:1.2cqw 2.2cqw 1.5cqw;border-radius:2.6cqw;
+  background:linear-gradient(180deg,rgba(34,12,32,.8),rgba(14,6,18,.86));
+  border:1px solid rgba(255,120,180,.26);box-shadow:0 .8cqw 2.4cqw rgba(0,0,0,.4)}
+#goalCard .top{display:flex;justify-content:space-between;align-items:baseline;font-size:2.5cqw;font-weight:700;color:#ffd7e8}
+#goalCard .top b{font-size:3.1cqw;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+#goalBar{position:relative;height:3.2cqw;border-radius:99px;background:rgba(255,255,255,.16);margin-top:1cqw;overflow:hidden}
+#goalFill{height:100%;width:91%;border-radius:99px;background:linear-gradient(90deg,#ffcf2e,#ffe36b 55%,#fff6c9);
+  box-shadow:0 0 2.4cqw rgba(255,215,70,.65);transition:width .5s cubic-bezier(.2,.9,.2,1)}
+#goalPct{position:absolute;inset:0;display:grid;place-items:center;font-size:2.2cqw;font-weight:900;color:#3a1d00;
+  text-shadow:0 1px 0 rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
+
+/* ===================== كروت الداعمين ===================== */
+#board{gap:1cqw}
+.sup{border-radius:99px;padding:.7cqw 1cqw;gap:.9cqw;
+  background:linear-gradient(180deg,rgba(66,126,255,.92),rgba(28,58,200,.92));
+  border:1.4px solid rgba(170,215,255,.6);box-shadow:0 0 2.2cqw rgba(70,140,255,.4)}
+.sup .rank{display:none}
+.sup .av{width:6cqw;height:6cqw;font-size:2.6cqw;border:1.4px solid rgba(255,255,255,.85);color:#0a1230}
+.sup .nm{font-size:2.1cqw;font-weight:800}
+.sup .sc{font-size:2cqw;color:#ffe98a}
+.sup.p1{border-color:rgba(255,231,150,.95);box-shadow:0 0 3cqw rgba(255,207,74,.45)}
+.sup.p1 .av{background:linear-gradient(140deg,#ffe08a,#ff9f1a)}
+.sup.p2 .av{background:linear-gradient(140deg,#c9e4ff,#5b9cff)}
+.sup.p3 .av{background:linear-gradient(140deg,#ffd6b0,#e08a4a)}
+#countdown{background:linear-gradient(90deg,rgba(255,59,92,.12),rgba(255,59,92,.28),rgba(255,59,92,.12));
+  border-color:rgba(255,59,92,.32);padding:.7cqw 2cqw;margin-bottom:1cqw}
+
+/* ===================== كارت المتابعة الجديدة ===================== */
+#queueRow{gap:1.2cqw}
+#queueCard{position:relative;padding:1.2cqw 1.6cqw 1.2cqw 2cqw;border-radius:2.8cqw;
+  background:linear-gradient(90deg,rgba(52,12,34,.9),rgba(20,6,18,.9));
+  border:1.6px solid rgba(255,120,180,.5);box-shadow:0 0 3cqw rgba(255,70,140,.28)}
+#queueCard::before{content:"💗";position:absolute;inset-inline-start:1.4cqw;top:50%;transform:translateY(-50%);
+  width:7.6cqw;height:7.6cqw;border-radius:2cqw;display:grid;place-items:center;font-size:4cqw;
+  background:linear-gradient(180deg,rgba(255,90,160,.35),rgba(255,40,120,.2));border:1px solid rgba(255,120,180,.5)}
+#queueCard .av{margin-inline-start:8.6cqw;background:linear-gradient(140deg,#ff8fc4,#ff3d8b);color:#fff}
+#queueCard .tx .t{color:#ffc3dd;font-size:2.2cqw}
+#queueCard .tx .u{font-size:2.8cqw}
+#followBtn{background:linear-gradient(180deg,#ff8fc4,#ff3d8b);color:#fff;box-shadow:0 0 3cqw rgba(255,61,139,.5)}
+
+/* ===================== شريط الهدايا تحت ===================== */
+#giftGrid{position:absolute;left:0;right:0;bottom:0;top:auto;inset:auto 0 0 0;z-index:5;
+  display:flex;flex-direction:row;justify-content:center;align-items:flex-end;gap:.8cqw;padding:0 .8cqw 1.2cqw}
+.gcol{display:contents}
+.gbtn{flex:1 1 0;min-width:0;padding:1.3cqw .3cqw 1cqw;border-radius:1.8cqw;
+  background:linear-gradient(180deg,rgba(46,22,52,.9),rgba(18,8,24,.92));border-color:rgba(255,120,180,.28)}
+.gbtn:hover{border-color:rgba(255,120,180,.7);box-shadow:0 0 3cqw rgba(255,61,139,.3)}
+.gbtn .ico{font-size:3.6cqw}
+.gbtn .nm{font-size:1.7cqw}
+.gbtn .price{font-size:1.5cqw;top:.3cqw;left:.3cqw;padding:.1cqw .5cqw}
+.gbtn .price::before{font-size:1.4cqw}
+#app::before{opacity:.12}
+
 </style>
 </head>
 <body>
@@ -242,9 +323,78 @@ body.demo #start{display:none}
     </div>
   </div>
 
+  <!-- هدف المتابعين -->
+  <div id="goalCard">
+    <div class="top"><span>هدف المتابعين</span><b id="goalNum">3,643/4,000</b></div>
+    <div id="goalBar"><div id="goalFill"></div><span id="goalPct">91%</span></div>
+  </div>
+
+  <!-- العد التنازلي -->
+  <div id="boardWrap">
+    <div id="countdown">
+      <span class="who"><span class="flare">⚡</span> الأول <b id="cdLeader">لسه مفيش</b> هيضرب الكل</span>
+      <span class="cd" id="cdTime">01:00</span>
+    </div>
+    <div id="board">
+      <div class="sup p1 empty"><span class="rank">1</span><div class="av">?</div><div class="nm">—</div><div class="sc">0</div></div>
+      <div class="sup p2 empty"><span class="rank">2</span><div class="av">?</div><div class="nm">—</div><div class="sc">0</div></div>
+      <div class="sup p3 empty"><span class="rank">3</span><div class="av">?</div><div class="nm">—</div><div class="sc">0</div></div>
+    </div>
+  </div>
+
+  <!-- القائمة والمتابعة -->
+  <div id="queueRow">
+    <div id="queueCard" class="card">
+      <div class="av" id="qAv">?</div>
+      <div class="tx">
+        <div class="t">التالي في الطابور</div>
+        <div class="u" id="qName">فولو عشان تظهر</div>
+      </div>
+    </div>
+    <button id="followBtn">متابعة<small>+</small></button>
+  </div>
+
   <!-- المسرح -->
   <div id="stage">
-    <div id="glow"></div>
+    <div id="room">
+      <div class="led a"></div><div class="led b"></div>
+      <div class="mon r"><i>HERO</i></div>
+      <div class="mon r2"><i>LIVE</i></div>
+      <div class="mon l"><i>SHOP</i></div>
+      <svg class="plant" viewBox="0 0 100 140" preserveAspectRatio="none">
+        <g fill="#1d3a2a" stroke="#2e6b4a" stroke-width="1.2">
+          <path d="M50 140 C 48 96 40 70 26 44 C 44 56 52 78 52 96 C 58 74 70 58 86 48 C 74 74 60 92 56 118 Z"/>
+          <path d="M50 140 C 44 112 30 96 12 90 C 30 92 44 104 50 122 Z"/>
+          <path d="M50 140 C 58 110 72 98 90 94 C 72 104 60 116 54 134 Z"/>
+        </g>
+      </svg>
+      <div class="floor"></div>
+    </div>
+    <svg id="chair" viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="chG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a0f2c"/><stop offset=".55" stop-color="#24081c"/><stop offset="1" stop-color="#12040e"/>
+        </linearGradient>
+        <linearGradient id="chSide" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4a1236"/><stop offset="1" stop-color="#1a0612"/>
+        </linearGradient>
+        <filter id="chGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g filter="url(#chGlow)">
+        <path d="M62 300 C 40 214 44 104 78 52 C 108 12 212 12 242 52 C 276 104 280 214 258 300 Z"
+              fill="url(#chG)" stroke="#ff2f7a" stroke-width="3.4"/>
+        <path d="M118 44 C 142 24 178 24 202 44 C 180 66 140 66 118 44 Z"
+              fill="#3d1030" stroke="#ff7ab0" stroke-width="2.2"/>
+        <path d="M74 128 C 58 160 56 216 70 266" fill="none" stroke="url(#chSide)" stroke-width="16" stroke-linecap="round"/>
+        <path d="M246 128 C 262 160 264 216 250 266" fill="none" stroke="url(#chSide)" stroke-width="16" stroke-linecap="round"/>
+        <path d="M74 128 C 58 160 56 216 70 266" fill="none" stroke="#ff2f7a" stroke-width="2.6" opacity=".95"/>
+        <path d="M246 128 C 262 160 264 216 250 266" fill="none" stroke="#ff2f7a" stroke-width="2.6" opacity=".95"/>
+        <path d="M150 96 L160 108 L170 96" fill="none" stroke="#ff2f7a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      </g>
+    </svg>
     <div id="whoTag"><span class="dot"></span><span id="whoName">مشاهد</span></div>
     <div id="hitText"></div>
     <div id="heroWrap">
@@ -400,31 +550,6 @@ body.demo #start{display:none}
       <div class="gcol" id="colL"></div>
     </div>
     <div id="shake"></div>
-  </div>
-
-  <!-- العد التنازلي -->
-  <div id="boardWrap">
-    <div id="countdown">
-      <span class="who"><span class="flare">⚡</span> الأول <b id="cdLeader">لسه مفيش</b> هيضرب الكل</span>
-      <span class="cd" id="cdTime">01:00</span>
-    </div>
-    <div id="board">
-      <div class="sup p1 empty"><span class="rank">1</span><div class="av">?</div><div class="nm">—</div><div class="sc">0</div></div>
-      <div class="sup p2 empty"><span class="rank">2</span><div class="av">?</div><div class="nm">—</div><div class="sc">0</div></div>
-      <div class="sup p3 empty"><span class="rank">3</span><div class="av">?</div><div class="nm">—</div><div class="sc">0</div></div>
-    </div>
-  </div>
-
-  <!-- القائمة والمتابعة -->
-  <div id="queueRow">
-    <div id="queueCard" class="card">
-      <div class="av" id="qAv">?</div>
-      <div class="tx">
-        <div class="t">التالي في الطابور</div>
-        <div class="u" id="qName">فولو عشان تظهر</div>
-      </div>
-    </div>
-    <button id="followBtn">متابعة<small>+</small></button>
   </div>
 
   <!-- إعدادات -->
@@ -621,6 +746,16 @@ function buildGrid(){
     (idx % 2 === 0 ? colR : colL).appendChild(b);
   });
 }
+
+/* ---------------- هدف المتابعين ---------------- */
+let goalNow = 3643, goalTarget = 4000;
+function renderGoal(){
+  const pct = Math.max(0, Math.min(100, Math.round(goalNow/goalTarget*100)));
+  $('#goalNum').textContent = goalNow.toLocaleString('en-US')+'/'+goalTarget.toLocaleString('en-US');
+  $('#goalFill').style.width = pct+'%';
+  $('#goalPct').textContent = pct+'%';
+}
+renderGoal();
 
 /* ---------------- لوحة المتصدرين ---------------- */
 function renderBoard(){
@@ -966,6 +1101,7 @@ function handleRemote(m){
     return;
   }
   if(m.type==='follow' || m.type==='member'){
+    goalNow++; renderGoal();
     enqueue(user);
     banner('متابع جديد 🎉', '@'+user, 1800);
     return;
