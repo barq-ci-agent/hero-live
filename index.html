@@ -149,19 +149,20 @@ html,body{height:100%;overflow:hidden;background:#04060b;font-family:"Cairo",sys
 .sup.empty{opacity:.45}
 
 /* ===================== GIFT GRID ===================== */
-#giftGrid{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw;flex:0 0 auto}
-.gbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqw;
-  padding:1.3cqw .6cqw 1.1cqw;border-radius:2.2cqw;cursor:pointer;font-family:inherit;
+#giftGrid{position:absolute;inset:0;z-index:3;display:flex;justify-content:space-between;align-items:center;pointer-events:none;padding:0 .4cqw}
+.gcol{display:flex;flex-direction:column;justify-content:center;gap:1.1cqw;width:19.5cqw;pointer-events:auto}
+.gbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2cqw;
+  padding:1.1cqw .4cqw 1cqw;border-radius:2cqw;cursor:pointer;font-family:inherit;
   background:linear-gradient(180deg,rgba(28,40,64,.92),rgba(14,21,36,.94));
   border:1px solid rgba(120,190,255,.16);color:#eaf3ff;transition:transform .12s,box-shadow .2s,border-color .2s;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 .gbtn:hover{transform:translateY(-.5cqw);border-color:rgba(56,225,255,.5);box-shadow:0 0 3cqw rgba(56,225,255,.22)}
 .gbtn:active{transform:scale(.96)}
-.gbtn .ico{font-size:5.2cqw;line-height:1;filter:drop-shadow(0 .5cqw 1cqw rgba(0,0,0,.5))}
-.gbtn .nm{font-size:2.4cqw;font-weight:700}
-.gbtn .price{position:absolute;top:.6cqw;left:.8cqw;display:flex;align-items:center;gap:.4cqw;
-  font-size:2.1cqw;font-weight:900;color:#ffd873;background:rgba(0,0,0,.45);padding:.2cqw .9cqw;border-radius:99cqw}
-.gbtn .price::before{content:"🪙";font-size:2cqw}
+.gbtn .ico{font-size:4.4cqw;line-height:1;filter:drop-shadow(0 .4cqw .8cqw rgba(0,0,0,.5))}
+.gbtn .nm{font-size:2cqw;font-weight:700}
+.gbtn .price{position:absolute;top:.4cqw;left:.5cqw;display:flex;align-items:center;gap:.3cqw;
+  font-size:1.9cqw;font-weight:900;color:#ffd873;background:rgba(0,0,0,.5);padding:.15cqw .7cqw;border-radius:99cqw}
+.gbtn .price::before{content:"🪙";font-size:1.8cqw}
 .gbtn.hot{border-color:rgba(255,207,74,.5)}
 .gbtn.fire::after{content:"";position:absolute;inset:0;border-radius:2.2cqw;pointer-events:none;
   background:radial-gradient(circle at 50% 120%,rgba(255,120,40,.35),transparent 60%)}
@@ -394,6 +395,10 @@ body.demo #start{display:none}
       <div class="ov" id="ovHearts"></div>
     </div>
     <canvas id="fx"></canvas>
+    <div id="giftGrid">
+      <div class="gcol" id="colR"></div>
+      <div class="gcol" id="colL"></div>
+    </div>
     <div id="shake"></div>
   </div>
 
@@ -409,9 +414,6 @@ body.demo #start{display:none}
       <div class="sup p3 empty"><span class="rank">3</span><div class="av">?</div><div class="nm">—</div><div class="sc">0</div></div>
     </div>
   </div>
-
-  <!-- شبكة الهدايا -->
-  <div id="giftGrid"></div>
 
   <!-- القائمة والمتابعة -->
   <div id="queueRow">
@@ -605,9 +607,9 @@ const seen = new Set();
 
 /* ---------------- الشبكة ---------------- */
 function buildGrid(){
-  const grid = $('#giftGrid');
-  grid.innerHTML = '';
-  GIFTS.forEach(g=>{
+  const colR = $('#colR'), colL = $('#colL');
+  colR.innerHTML = ''; colL.innerHTML = '';
+  GIFTS.forEach((g,idx)=>{
     const b = document.createElement('button');
     b.className = 'gbtn' + (g.coins>=299?' hot':'') + (g.coins>=399?' fire':'');
     b.innerHTML = `<span class="price">${g.coins}</span><span class="ico">${g.emoji}</span><span class="nm">${g.name}</span><span class="pulse"></span>`;
@@ -616,7 +618,7 @@ function buildGrid(){
       const p = b.querySelector('.pulse'); p.classList.remove('go'); void p.offsetWidth; p.classList.add('go');
       hit(g.atk, 'تجربة', g.name, g.coins);
     });
-    grid.appendChild(b);
+    (idx % 2 === 0 ? colR : colL).appendChild(b);
   });
 }
 
@@ -866,6 +868,45 @@ function addCoins(n){
   }
 }
 
+/* ---------------- الكلام ---------------- */
+let speakTimer=null, speaking=false;
+function mouthTalk(on){
+  const open=$('#mouthOpen'), grit=$('#mouthGrit'), tongue=$('#tongue');
+  speaking = on;
+  if(!on){ clearInterval(speakTimer); open.setAttribute('transform',''); return; }
+  clearInterval(speakTimer);
+  speakTimer = setInterval(()=>{
+    const s = 0.65 + Math.random()*0.75;
+    open.setAttribute('transform', `translate(200 300) scale(1 ${s}) translate(-200 -300)`);
+    tongue.setAttribute('transform', `translate(200 300) scale(1 ${0.7+Math.random()*0.5}) translate(-200 -300)`);
+  }, 90);
+}
+let voiceAr = null;
+function pickVoice(){
+  const vs = speechSynthesis.getVoices() || [];
+  voiceAr = vs.find(v=>/ar[-_]EG/i.test(v.lang)) || vs.find(v=>/^ar/i.test(v.lang)) || null;
+}
+if('speechSynthesis' in window){
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+function speak(text){
+  const t = (text||'').toString().slice(0,300);
+  if(!t) return;
+  banner('💬 هيرو', t, Math.min(6000, 1600 + t.length*90));
+  if(!('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'ar-EG'; u.rate = 1.02; u.pitch = 1.05;
+    if(voiceAr) u.voice = voiceAr;
+    u.onstart = ()=> mouthTalk(true);
+    u.onend = ()=> mouthTalk(false);
+    u.onerror = ()=> mouthTalk(false);
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
 /* ---------------- الجولات ---------------- */
 function fmt(s){ const m=Math.floor(s/60), ss=s%60; return String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0'); }
 function tickRound(){
@@ -918,6 +959,10 @@ function handleRemote(m){
     const coins = Number(m.coins ?? m.diamondCount ?? 0) || 1;
     const atk = giftToAtk(m.giftName || m.gift, coins);
     hit(atk, user, m.giftName, Math.max(1,coins));
+    return;
+  }
+  if(m.type==='say' || m.type==='reply'){
+    speak(m.text || m.reply || '');
     return;
   }
   if(m.type==='follow' || m.type==='member'){
