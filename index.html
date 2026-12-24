@@ -457,8 +457,8 @@ body.demo #start{display:none}
   #proj{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
   .proj{position:absolute;font-size:9cqw;line-height:1;will-change:transform,opacity;
     transition:transform .34s cubic-bezier(.4,0,.9,.5),opacity .2s;filter:drop-shadow(0 0 1.6cqw rgba(0,0,0,.6))}
-  #banner{position:absolute;left:6%;right:6%;top:36%;z-index:8;text-align:center;padding:3cqw 2cqw;
-    border-radius:3cqw;font-size:4.4cqw;font-weight:900;line-height:1.4;opacity:0;transform:scale(.85);
+  #banner{position:absolute;left:8%;right:8%;top:19%;z-index:8;text-align:center;padding:2cqw 2cqw;
+    border-radius:3cqw;font-size:3.6cqw;font-weight:900;line-height:1.4;opacity:0;transform:scale(.85);
     background:linear-gradient(180deg,rgba(225,29,46,.95),rgba(120,8,20,.95));
     border:1px solid rgba(255,120,140,.6);box-shadow:0 0 6cqw rgba(225,29,46,.6);transition:.25s}
   #banner.on{opacity:1;transform:scale(1)}
@@ -894,7 +894,7 @@ function endRound(){
   state.hits = 0;
   $('#roundNo').textContent = state.round;
   renderBoard(); updateMood();
-  nextInQueue();
+  setTimeout(nextInQueue, 2800);
 }
 
 /* ---------------- الويب سوكيت ---------------- */
